@@ -1,1 +1,19 @@
-{% include 'inc/base.html' %}
+{% extends 'inc/base.html' %}
+
+{% block content %}
+    <section class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{{ product.image }}" alt="Product 1">
+                <h3>Name :{{ product.name }}</h3>
+                <p>Count: {{ product.discount }}</p>
+                <span>Price: {{ product.price }}</span><br>
+                <button>Edit</button>
+            </div>
+
+        {% endfor %}
+        <br><br><br><br><br><br>
+
+            <!-- You can add more products here -->
+        </section>
+{% endblock %}
