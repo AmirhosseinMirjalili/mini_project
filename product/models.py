@@ -8,10 +8,11 @@ class Category(models.Model):
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
+    author = models.CharField(max_length=100, null=True, blank=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     price = models.FloatField()
     discount = models.FloatField()
-    image = models.ImageField(default='default.jpg')
+    image = models.ImageField(upload_to='products/')
     description = models.TextField()
     date = models.DateTimeField(auto_now_add=True)
 

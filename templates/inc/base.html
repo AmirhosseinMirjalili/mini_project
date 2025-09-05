@@ -68,19 +68,17 @@
 </head>
 <body>
     <header>
-        <h1>Online Store</h1>
+        <h1>Book Store</h1>
         <nav>
             <ul>
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="#">Products</a></li>
-                <li><a href="#">Add Product</a></li>
+                <li><a href="{% url 'home:home' %}">Products</a></li>
+                <li><a href="">Add Product</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
             <ul>
-                <li><a href="#">Category 1</a></li>
-                <li><a href="#">Category 2</a></li>
-                <li><a href="#">Category 3</a></li>
-                <li><a href="#">Category 4</a></li>
+                {% for category in categories %}
+                    <li><a href="#">{{ category.name }}</a></li>
+                {% endfor %}
             </ul>
         </nav>
     </header>
@@ -88,11 +86,11 @@
     <main>
         {% block content %}
             
-        {% endblock %}
+        {% endblock %}<br><br><br><br><br><br><br><br><br><br><br><br><br>
     </main>
 
     <footer>
-        <p>Amir Mirjalili</p>
+        <p>Amir Mirjalili(mini project)</p>
     </footer>
 </body>
 </html>
