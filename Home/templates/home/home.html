@@ -1,1 +1,19 @@
-{% include 'inc/base.html' %}
+{% extends 'inc/base.html' %}
+{% load humanize %}
+
+{% block content %}
+    <section class="products">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{{ product.image.url }}" alt="Product 1">
+                <h3>Name :{{ product.name }}</h3>
+                <p>Count: {{ product.discount }}</p>
+                <span>Price: {{ product.price|floatformat:0|intcomma }}</span><br>
+                <a href="{% url 'product:product_detail' product.id %}">Ditaeil</a>
+            </div>
+
+        {% endfor %}
+        <br><br><br><br><br><br>
+
+        </section>
+{% endblock %}

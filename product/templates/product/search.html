@@ -1,0 +1,16 @@
+{% extends 'inc/base.html' %}
+
+{% block content %}
+    <h3>Search Results for "{{ query }}":</h3>
+    {% if product %}
+        {% for product in product %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>Name :{{ product.name }}</h3>
+            <p>Price: {{ product.price }}</p>
+            <p>Author: {{ product.author }}</p>
+            <p>Descriotions: {{ product.description }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No product found with this name.</p>
+    {% endif %}
+{% endblock %}

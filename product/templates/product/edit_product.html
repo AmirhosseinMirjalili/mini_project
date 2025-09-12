@@ -1,0 +1,12 @@
+{% extends 'inc/base.html' %}
+
+{% block content %}
+    <h2>Edit Product: {{ product.name }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Changes</button>
+    </form>
+    <br>
+    <a href="{% url 'product:product_detail' product.id %}">Cancel</a>
+{% endblock %}

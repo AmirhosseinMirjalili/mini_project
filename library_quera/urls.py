@@ -19,7 +19,12 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from product.models import Product
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('' , include('Home.urls')),
-] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    path('' , include('Home.urls'), name='home'),
+    path('product/', include('product.urls'), name='product'),
+]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

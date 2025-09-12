@@ -68,51 +68,30 @@
 </head>
 <body>
     <header>
-        <h1>Online Store</h1>
+        <h1>Book Store</h1>
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Products</a></li>
-                <li><a href="#">About Us</a></li>
+                <li><a href="{% url 'home:home' %}">Products</a></li>
+                <li><a href="{% url 'product:add_product' %}">Add Poduct</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
-            <ul>
-                <li><a href="#">Category 1</a></li>
-                <li><a href="#">Category 2</a></li>
-                <li><a href="#">Category 3</a></li>
-                <li><a href="#">Category 4</a></li>
-            </ul>
+            <form action="{% url 'product:search_product' %}" method="get">
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit">Search</button>
+            </form>
+
         </nav>
     </header>
 
     <main>
-        <section class="products">
-        {% for product in products %}    
-            <h2>New Products</h2>
-            <div class="product-card">
-                <img src="{{ product.product_img }}" alt="Product 1">
-                <h3>{{ product.products_name }}</h3>
-                <p>{{ product.products_discount }}</p>
-                <span>Price: {{ product.products_price }}</span>
-                <button>Buy</button>
-            </div>
+        {% block content %}
             
-        {% endfor %}    
-            <div class="product-card">
-                <img src="path_to_product_image_2" alt="Product 2">
-                <h3>Product 2</h3>
-                <p>Description of Product 2</p>
-                <span>Price: $200.00</span>
-                <button>Buy</button>
-            </div>
-            <br><br><br><br><br><br>
-
-            <!-- You can add more products here -->
-        </section>
+        {% endblock %}
+        <br><br><br><br><br><br><br><br><br><br><br><br><br>
     </main>
 
     <footer>
-        <p>All rights reserved.</p>
+        <p>Amir Mirjalili(mini project)</p>
     </footer>
 </body>
 </html>
