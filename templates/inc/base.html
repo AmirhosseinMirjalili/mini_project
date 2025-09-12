@@ -72,21 +72,22 @@
         <nav>
             <ul>
                 <li><a href="{% url 'home:home' %}">Products</a></li>
-                <li><a href="">Add Product</a></li>
+                <li><a href="{% url 'product:add_product' %}">Add Poduct</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
-            <ul>
-                {% for category in categories %}
-                    <li><a href="#">{{ category.name }}</a></li>
-                {% endfor %}
-            </ul>
+            <form action="{% url 'product:search_product' %}" method="get">
+                <input type="text" name="q" placeholder="Search products..." required>
+                <button type="submit">Search</button>
+            </form>
+
         </nav>
     </header>
 
     <main>
         {% block content %}
             
-        {% endblock %}<br><br><br><br><br><br><br><br><br><br><br><br><br>
+        {% endblock %}
+        <br><br><br><br><br><br><br><br><br><br><br><br><br>
     </main>
 
     <footer>

@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import *
+from .models import Category, Product
 from .forms import ProductForm, EditProductForm
 
 def category(request):
@@ -14,19 +14,18 @@ def product_detail(request, product_id):
     })
 
 
-def add_product(request, product_id):
-    product = Product.objects.get(id=product_id)
+def add_product(request):
+    template_name = 'product/add_product.html'
+
     if request.method == "POST":
-        form = ProductForm(request.POST)
+        form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
-            Product.objects.create(product=product, **form.cleaned_data)
             form.save()
-            return redirect('home', id=product_id)
+            return redirect('home:home')
+    else:
         form = ProductForm()
-    return render(request, 'product/add_product.html', {
-        'form': form,
-        'product': product,
-    })
+    return render(request, template_name, {'form': form})
+
 
 
 def edit_product(request, product_id):
@@ -51,3 +50,10 @@ def delete_product(request, product_id):
         return redirect('home:home')
 
     return redirect('home:home')
+
+def search_product(request):
+    query = request.GET.get('q')
+    product = []
+    if query:
+        product = Product.objects.filter(name__icontains=query)
+    return render(request, 'product/search.html', {'product': product, 'query': query})
